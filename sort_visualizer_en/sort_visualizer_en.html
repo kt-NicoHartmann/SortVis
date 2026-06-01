@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sort Visualizer</title>
+    <link href="css/styles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="cat-tabs">
+                <button class="cat-tab cat-log active" onclick="setCategory('log')">Logarithmic</button>
+                <button class="cat-tab cat-quad" onclick="setCategory('quad')">Quadratic</button>
+                <button class="cat-tab cat-weird" onclick="setCategory('weird')">Weird</button>
+            </div>
+        </header>
+        <nav id="algo-nav"></nav>
+        <main>
+            <section id="viz-panel">
+                <div class="viz-header">
+                    <div class="algo-title" id="algo-title">Quick Sort</div>
+                    <div class="complexity-badge" id="complexity-badge"></div>
+                </div>
+                <div class="controls">
+                    <div class="ctrl-group">
+                        <span class="ctrl-label">Size</span>
+                        <input id="size-slider" max="120" min="10" oninput="onSizeChange(this.value)" type="range" value="60" />
+                        <span class="ctrl-val" id="size-val">60</span>
+                    </div>
+                    <div class="ctrl-group">
+                        <span class="ctrl-label">Speed</span>
+                        <input id="speed-slider" max="10" min="1" type="range" value="6" />
+                        <span class="ctrl-val" id="speed-val">6</span>
+                    </div>
+                    <button class="btn btn-primary" id="btn-sort" onclick="startSort()">▶ Sort</button>
+                    <button class="btn btn-secondary" onclick="generateArray()">Shuffle</button>
+                    <button class="btn btn-danger" id="btn-stop" onclick="stopSort()" style="display:none">■ Stop</button>
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:var(--bar-active)"></div>Active</div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:var(--bar-compare)"></div>Comparing</div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:var(--bar-pivot)"></div>Pivot</div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:var(--bar-sorted)"></div>Sorted</div>
+                </div>
+                <div id="bar-container"></div>
+                <div class="stats">
+                    <div class="stat"><span class="stat-label">Comparisons</span><span class="stat-val" id="stat-comp">0</span></div>
+                    <div class="stat"><span class="stat-label">Swaps</span><span class="stat-val" id="stat-swap">0</span></div>
+                    <div class="stat"><span class="stat-label">Array Accesses</span><span class="stat-val" id="stat-access">0</span></div>
+                    <div class="stat"><span class="stat-label">Time (ms)</span><span class="stat-val" id="stat-time">0</span></div>
+                </div>
+            </section>
+            <aside id="info-panel">
+                <div class="info-section">
+                    <h3>Description</h3>
+                    <div class="desc-text" id="algo-desc"></div>
+                </div>
+                <div class="info-section">
+                    <h3>Complexity</h3>
+                    <table class="ctable">
+                        <thead>
+                            <tr>
+                                <th>Case</th>
+                                <th>Time</th>
+                                <th>Space</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complexity-table"></tbody>
+                    </table>
+                </div>
+                <div class="info-section">
+                    <h3>Python Implementation</h3>
+                    <div class="code-wrap">
+                        <pre id="code-block"></pre>
+                        <button class="copy-btn" onclick="copyCode()">copy</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
